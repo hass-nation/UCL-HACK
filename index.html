@@ -305,16 +305,16 @@
           </div>
           <section class="customise-panel" aria-labelledby="customise-title">
             <div class="customise-head"><strong id="customise-title">Customise recommendation</strong><span id="recommended-mode">Calculating…</span></div>
-            <p>Adjust your trip preference and softmax temperature. The model updates the recommended method and matching groups as you move the sliders.</p>
+            <p>Choose which way you prefer to travel, then decide whether the match scores should stay close or favor the top option.</p>
             <div class="slider-row">
               <label for="transport-preference">Transport preference</label><output id="preference-value" for="transport-preference">Balanced</output>
               <input id="transport-preference" type="range" min="0" max="100" value="50" aria-label="Preference from walking to cycling">
               <div class="slider-ends"><span>Prefer walking</span><span>Prefer cycling</span></div>
             </div>
             <div class="slider-row">
-              <label for="softmax-temperature">Softmax temperature</label><output id="temperature-value" for="softmax-temperature">1.0</output>
-              <input id="softmax-temperature" type="range" min="0.4" max="2.4" step="0.1" value="1.0" aria-describedby="temperature-help">
-              <div class="slider-ends" id="temperature-help"><span>More decisive</span><span>More exploratory</span></div>
+              <label for="softmax-temperature">Recommendation certainty</label><output id="temperature-value" for="softmax-temperature">Balanced</output>
+              <input id="softmax-temperature" type="range" min="0" max="100" step="1" value="50" aria-describedby="temperature-help">
+              <div class="slider-ends" id="temperature-help"><span>Keep options close</span><span>Favor top choice</span></div>
             </div>
             <div class="probability-list" aria-label="Softmax recommendation probabilities">
               <div class="probability-row"><span>Walking</span><div class="probability-track"><div class="probability-fill" id="walk-probability-bar"></div></div><span class="probability-value" id="walk-probability">—</span></div>
@@ -457,7 +457,8 @@
       const a = Math.sin(dLat/2)**2 + Math.cos(rad(from[0])) * Math.cos(rad(to[0])) * Math.sin(dLon/2)**2;
       const km = Math.max(.3, 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.22);
       const preference = (Number($("transport-preference").value) - 50) / 20;
-      const temperature = Number($("softmax-temperature").value);
+      const certainty = Number($("softmax-temperature").value);
+      const temperature = 2.4 - (certainty / 100) * 2;
       const scores = { walk: 3 - .5 * km - preference, cycle: 1.2 + .45 * km + preference };
       const maxScore = Math.max(scores.walk, scores.cycle);
       const walkWeight = Math.exp((scores.walk - maxScore) / temperature);
@@ -468,7 +469,7 @@
       const preferenceValue = Number($("transport-preference").value);
       const preferenceLabel = preferenceValue < 43 ? "Walking" : preferenceValue > 57 ? "Cycling" : "Balanced";
       $("preference-value").textContent = preferenceLabel;
-      $("temperature-value").textContent = temperature.toFixed(1);
+      $("temperature-value").textContent = certainty < 35 ? "Open-minded" : certainty > 65 ? "Decisive" : "Balanced";
       const topProbability = Math.max(recommendation.walk, recommendation.cycle);
       $("recommended-mode").textContent = (travelMode === "cycle" ? "Cycling" : "Walking") + " · " + Math.round(topProbability * 100) + "% match";
       $("walk-probability").textContent = Math.round(recommendation.walk * 100) + "%";
