@@ -85,6 +85,21 @@
     .mode-option span { display: flex; min-height: 41px; align-items: center; justify-content: center; gap: 7px; border: 1px solid #dfe6de; border-radius: 10px; color: #53636b; background: #fbfcfa; font-size: 12px; font-weight: 700; cursor: pointer; }
     .mode-option input:checked + span { border-color: #9fc558; color: #344a25; background: #f2f9e6; box-shadow: inset 0 0 0 1px #9fc558; }
     .mode-option input:focus-visible + span { outline: 3px solid rgba(199,243,107,.5); outline-offset: 2px; }
+    .customise-panel { margin-top: 16px; padding: 14px 15px; border: 1px solid #e3eadc; border-radius: 13px; background: #fbfcf8; }
+    .customise-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .customise-head strong { color: #304650; font-size: 13px; }
+    .customise-head span { color: #708076; font-size: 11px; }
+    .customise-panel p { margin: 5px 0 13px; color: #68777b; font-size: 11px; line-height: 1.45; }
+    .slider-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; align-items: center; margin-top: 11px; }
+    .slider-row label { color: #52636b; font-size: 11px; font-weight: 750; }
+    .slider-row output { color: #426128; font-size: 11px; font-weight: 800; }
+    .slider-row input { grid-column: 1 / -1; width: 100%; accent-color: #769c39; }
+    .slider-ends { grid-column: 1 / -1; display: flex; justify-content: space-between; color: #78857f; font-size: 10px; }
+    .probability-list { display: grid; gap: 7px; margin-top: 12px; }
+    .probability-row { display: grid; grid-template-columns: 55px 1fr 37px; gap: 8px; align-items: center; color: #52636b; font-size: 10px; }
+    .probability-track { height: 7px; overflow: hidden; border-radius: 99px; background: #e9eee5; }
+    .probability-fill { height: 100%; border-radius: inherit; background: #9abd58; transition: width .2s ease; }
+    .probability-value { text-align: right; font-variant-numeric: tabular-nums; }
     .form-bottom { display: grid; grid-template-columns: 1fr auto; gap: 11px; align-items: end; margin-top: 12px; }
     .form-bottom .button-primary { min-height: 45px; padding: 0 17px; white-space: nowrap; }
     .planner-aside { display: block; padding: 29px 31px; color: white; background: #183544; }
@@ -288,11 +303,24 @@
               </select>
             </div>
           </div>
-          <fieldset class="mode-pick">
-            <legend>Travel together</legend>
-            <label class="mode-option"><input type="radio" name="travel-mode" value="walk" checked><span>🚶 Walking</span></label>
-            <label class="mode-option"><input type="radio" name="travel-mode" value="cycle"><span>🚲 Cycling</span></label>
-          </fieldset>
+          <section class="customise-panel" aria-labelledby="customise-title">
+            <div class="customise-head"><strong id="customise-title">Customise recommendation</strong><span id="recommended-mode">Calculating…</span></div>
+            <p>Adjust your trip preference and softmax temperature. The model updates the recommended method and matching groups as you move the sliders.</p>
+            <div class="slider-row">
+              <label for="transport-preference">Transport preference</label><output id="preference-value" for="transport-preference">Balanced</output>
+              <input id="transport-preference" type="range" min="0" max="100" value="50" aria-label="Preference from walking to cycling">
+              <div class="slider-ends"><span>Prefer walking</span><span>Prefer cycling</span></div>
+            </div>
+            <div class="slider-row">
+              <label for="softmax-temperature">Softmax temperature</label><output id="temperature-value" for="softmax-temperature">1.0</output>
+              <input id="softmax-temperature" type="range" min="0.4" max="2.4" step="0.1" value="1.0" aria-describedby="temperature-help">
+              <div class="slider-ends" id="temperature-help"><span>More decisive</span><span>More exploratory</span></div>
+            </div>
+            <div class="probability-list" aria-label="Softmax recommendation probabilities">
+              <div class="probability-row"><span>Walking</span><div class="probability-track"><div class="probability-fill" id="walk-probability-bar"></div></div><span class="probability-value" id="walk-probability">—</span></div>
+              <div class="probability-row"><span>Cycling</span><div class="probability-track"><div class="probability-fill" id="cycle-probability-bar"></div></div><span class="probability-value" id="cycle-probability">—</span></div>
+            </div>
+          </section>
           <div class="form-bottom">
             <div class="field">
               <label for="depart">When are you leaving?</label>
@@ -407,6 +435,7 @@
     const destination = $("destination");
     const form = $("journey-form");
     let travelMode = "walk";
+    let recommendation = { walk: 0.5, cycle: 0.5 };
     let toastTimer;
 
     function formatTime(date) {
@@ -427,9 +456,28 @@
       const dLat = rad(to[0] - from[0]), dLon = rad(to[1] - from[1]);
       const a = Math.sin(dLat/2)**2 + Math.cos(rad(from[0])) * Math.cos(rad(to[0])) * Math.sin(dLon/2)**2;
       const km = Math.max(.3, 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.22);
+      const preference = (Number($("transport-preference").value) - 50) / 20;
+      const temperature = Number($("softmax-temperature").value);
+      const scores = { walk: 3 - .5 * km - preference, cycle: 1.2 + .45 * km + preference };
+      const maxScore = Math.max(scores.walk, scores.cycle);
+      const walkWeight = Math.exp((scores.walk - maxScore) / temperature);
+      const cycleWeight = Math.exp((scores.cycle - maxScore) / temperature);
+      const totalWeight = walkWeight + cycleWeight;
+      recommendation = { walk: walkWeight / totalWeight, cycle: cycleWeight / totalWeight };
+      travelMode = recommendation.cycle > recommendation.walk ? "cycle" : "walk";
+      const preferenceValue = Number($("transport-preference").value);
+      const preferenceLabel = preferenceValue < 43 ? "Walking" : preferenceValue > 57 ? "Cycling" : "Balanced";
+      $("preference-value").textContent = preferenceLabel;
+      $("temperature-value").textContent = temperature.toFixed(1);
+      const topProbability = Math.max(recommendation.walk, recommendation.cycle);
+      $("recommended-mode").textContent = (travelMode === "cycle" ? "Cycling" : "Walking") + " · " + Math.round(topProbability * 100) + "% match";
+      $("walk-probability").textContent = Math.round(recommendation.walk * 100) + "%";
+      $("cycle-probability").textContent = Math.round(recommendation.cycle * 100) + "%";
+      $("walk-probability-bar").style.width = (recommendation.walk * 100) + "%";
+      $("cycle-probability-bar").style.width = (recommendation.cycle * 100) + "%";
       const minutes = Math.max(4, Math.round(km / (travelMode === "cycle" ? 14 : 4.8) * 60));
       $("route-title").textContent = fromName + " → " + toName;
-      $("route-subtitle").textContent = travelMode === "cycle" ? "Cycle together for the final stretch" : "Walk together for the final stretch";
+      $("route-subtitle").textContent = (travelMode === "cycle" ? "Softmax recommends cycling" : "Softmax recommends walking") + " · " + Math.round(topProbability * 100) + "% match";
       $("route-distance").textContent = km.toFixed(1) + " km";
       $("route-time").textContent = "~" + minutes + " min";
       $("route-mode-label").textContent = travelMode === "cycle" ? "cycling estimate" : "walking estimate";
@@ -491,10 +539,7 @@
     });
     ["from", "depart"].forEach(id => $(id).addEventListener("input", estimateRoute));
     destination.addEventListener("change", updatePage);
-    document.querySelectorAll('input[name="travel-mode"]').forEach(input => input.addEventListener("change", () => {
-      travelMode = input.value;
-      updatePage();
-    }));
+    ["transport-preference", "softmax-temperature"].forEach(id => $(id).addEventListener("input", updatePage));
     const NAME_KEY = "getsetgo_chat_nickname_v1";
     let currentChatGroup = null, chatCursor = 0, chatPollTimer = null, chatBackend = false, chatLocalInitialized = false;
     let chatRenderedIds = new Set();
