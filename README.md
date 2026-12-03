@@ -1,48 +1,21 @@
-# UCL-HACK
+# UCL-HACK - GetSetGo
 
-## GetSetGo
+**A Move-track website for planning a journey and finding people walking or cycling the same way.**
 
-AI morning commute advisor widget for Londoners. No build step, no dependencies.
+## Open the prototype
 
-## Run with the Python backend (recommended)
-    python3 server.py        # http://localhost:8000, Python 3.8+, no packages to install
-    python3 tests/test_server.py
+Open `index.html` in a browser. The submission website is a single self-contained HTML file with its CSS and JavaScript inline. It needs no build step, package install, or backend.
 
-The server fetches Open-Meteo and the TfL Unified API, caches results for 5 minutes (`CACHE_TTL`), serves stale data if
-an upstream call fails, and exposes `/api/context` and `/api/health`. The status line in the app says
-"LIVE · OPEN-METEO + TFL · VIA SERVER" only when both upstream calls succeeded. The server needs outbound internet.
+## What it demonstrates
 
-## Run without a backend
-Open `index.html` directly, or serve the folder:
+- Choose a starting point, destination area, departure time, and walking or cycling.
+- See a rough distance and travel-time estimate.
+- Find sample groups going towards the selected destination.
+- Join or leave a sample group; the choice is stored locally in the browser.
 
-    python3 -m http.server 8000
+All group profiles, sizes, and departure times are demo data. Joining does not contact real people or share a live location.
 
-Live data (Open-Meteo, TfL) needs network access; otherwise fallback values are used.
+## Source credit
 
-## Install as an app (PWA)
-Serve over https or localhost (service workers do not run on `file://`), open on your phone, then
-Share > Add to Home Screen (iOS Safari) or Install app (Android Chrome).
-The app shell is cached for offline use; live weather and TfL data still need a connection and fall back to defaults.
-Bump `VERSION` in `sw.js` whenever you change any file.
+The initial commute-advisor project was adapted from [hus1643/GetSetGo](https://github.com/hus1643/GetSetGo) with the author's permission. The current single-file interface is the UCL-HACK submission prototype.
 
-## Structure
-- `index.html` markup and script loading order
-- `css/style.css` styles
-- `js/config.js` constants, prior weights, presets, demo scenarios
-- `js/geo.js` place coordinates and distance
-- `js/data.js` Open-Meteo and TfL fetching
-- `js/bandit.js` softmax policy, online updates, localStorage persistence
-- `js/advisor.js` duration estimates and reason text
-- `js/app.js` state, rendering, events
-- `js/lastmile.js` destination-matched walking and cycling group demo
-- `js/pwa.js` service worker registration
-- `sw.js` offline cache for the app shell
-- `manifest.webmanifest` app name, icons, standalone display
-- `icons/` app icons
-
-Scripts are classic (non-module) so the app works from `file://`; load order matters.
- 
-
----
-
-**Upstream source:** [hus1643/GetSetGo](https://github.com/hus1643/GetSetGo). Copied into this repository with the original author's permission.
