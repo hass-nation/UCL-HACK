@@ -41,6 +41,21 @@
     <button class="tg" id="tg">ML Weights ▾</button>
     <div class="ml" id="ml"></div>
   </div>
+
+  <section class="card last-mile" aria-labelledby="lm-title">
+    <div class="lm-kicker">MOVE · LAST MILE</div>
+    <h2 id="lm-title">Head the same way?</h2>
+    <p class="lm-intro">Find people walking or cycling towards your destination and leave together.</p>
+    <div class="lm-controls" role="group" aria-label="Choose how to travel together">
+      <button type="button" class="lm-mode" data-lm-mode="walk">🚶 Walk</button>
+      <button type="button" class="lm-mode" data-lm-mode="cycle">🚲 Cycle</button>
+    </div>
+    <div class="lm-destination">Groups heading towards <strong id="lm-destination">Waterloo</strong></div>
+    <button type="button" class="lm-find" id="lm-find">Find a group</button>
+    <div class="lm-status" id="lm-status" aria-live="polite"></div>
+    <div class="lm-groups" id="lm-groups"></div>
+    <p class="lm-note">Sample groups for the demo. Joining is local only; no location or message is shared.</p>
+  </section>
 </div>
 
 <div class="demo" id="demo">
@@ -53,6 +68,7 @@
 <script src="js/data.js"></script>
 <script src="js/bandit.js"></script>
 <script src="js/advisor.js"></script>
+<script src="js/lastmile.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pwa.js"></script>
 </body>

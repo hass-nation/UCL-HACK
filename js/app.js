@@ -24,6 +24,7 @@ function render(){
    `<table class="wt"><tr><th>W</th>${["bias","rain","wind","tube","dist","cold"].map(f=>`<th>${f}</th>`).join("")}</tr>`+
    ARMS.map((a,k)=>`<tr><td>${SHORT[a]}</td>${W[k].map(v=>`<td class="${v>.05?"pos":v<-.05?"neg":""}">${v.toFixed(2)}</td>`).join("")}</tr>`).join("")+
    `<tr><td>x</td>${x.map(v=>`<td>${v.toFixed(2)}</td>`).join("")}</tr></table><button class="reset" id="reset">Reset to priors</button>`;
+  renderLastMile();
 }
 function flash(t){$("flash").textContent=t;setTimeout(()=>{if($("flash").textContent===t)$("flash").textContent=""},2200)}
 

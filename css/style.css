@@ -45,3 +45,25 @@ input:focus{border-color:var(--acc)}
 .demo{display:flex;gap:6px;width:100%;max-width:370px}
 .demo button{flex:1;font-size:12px;padding:10px 4px;border-radius:12px;border:1px solid rgba(128,128,140,.4);background:transparent;color:#888;cursor:pointer}
 .demo button.on{background:#7cf5b0;color:#06210f;border-color:transparent;font-weight:600}
+
+.last-mile{background:linear-gradient(145deg,rgba(124,245,176,.13),rgba(255,255,255,.07));border-color:rgba(124,245,176,.3)}
+.lm-kicker{font-size:10px;letter-spacing:1.2px;color:var(--acc);font-weight:700}
+.last-mile h2{font-size:22px;letter-spacing:-.4px;margin:7px 0 4px}
+.lm-intro{font-size:13px;line-height:1.45;color:rgba(255,255,255,.78);margin:0 0 12px}
+.lm-controls{display:flex;gap:8px}
+.lm-mode{flex:1;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18);padding:9px;color:var(--ink);font-size:13px;cursor:pointer}
+.lm-mode.active{background:var(--acc);border-color:var(--acc);color:#06210f;font-weight:700}
+.lm-destination{font-size:12px;color:var(--mut);margin:12px 0 8px}
+.lm-destination strong{color:var(--ink)}
+.lm-find{width:100%;border:0;border-radius:12px;padding:11px;background:var(--acc);color:#06210f;font-weight:700;font-size:14px;cursor:pointer}
+.lm-find:hover,.lm-mode:hover{filter:brightness(1.07)}
+.lm-status{min-height:18px;margin:9px 1px 5px;font-size:11px;color:var(--mut)}
+.lm-groups{display:grid;gap:8px}
+.lm-group{border:1px solid var(--line);border-radius:16px;padding:11px;background:rgba(0,0,0,.16)}
+.lm-group-top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.lm-group-title{font-size:13px;font-weight:700}
+.lm-demo-tag{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--acc);border:1px solid rgba(124,245,176,.35);border-radius:99px;padding:3px 6px;white-space:nowrap}
+.lm-group-meta{font-size:11px;line-height:1.5;color:var(--mut);margin:7px 0 9px}
+.lm-join{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;background:rgba(255,255,255,.08);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
+.lm-join.joined{background:rgba(124,245,176,.18);border-color:var(--acc);color:var(--acc)}
+.lm-note{font-size:10px;line-height:1.4;color:var(--mut);margin:10px 1px 0}
