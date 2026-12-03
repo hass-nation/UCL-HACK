@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GetSetGo</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GetSetGo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+</head>
+<body>
+<div class="phone">
+  <div class="time" id="time">--:--</div>
+  <div class="date" id="date"></div>
+  <div class="pill" id="pill">Loading…</div>
+  <div class="src" id="src"></div>
+
+  <div class="card">
+    <div class="route">
+      <div class="fields">
+        <input id="from" list="pl" placeholder="From" value="Shoreditch" autocomplete="off">
+        <input id="to" list="pl" placeholder="To" value="Waterloo" autocomplete="off">
+      </div>
+      <button class="swap" id="swap" aria-label="Swap">⇅</button>
+    </div>
+    <datalist id="pl"></datalist>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card verdict">
+    <div class="lbl">Best move right now</div>
+    <div class="mode"><div class="ic" id="ic"></div><div><h2 id="mn"></h2><div class="dur" id="dur"></div></div><div class="badge" id="conf"></div></div>
+    <div class="reason" id="why"></div>
+    <div class="fb" id="fb"></div>
+    <div class="flash" id="flash"></div>
+    <button class="tg" id="tg">ML Weights ▾</button>
+    <div class="ml" id="ml"></div>
+  </div>
+</div>
+
+<div class="demo" id="demo">
+  <button data-s="live" class="on">Live London Data</button>
+  <button data-s="storm">Storm + Good Tube</button>
+  <button data-s="strike">Tube Strike + Dry</button>
+</div>
+<script src="js/config.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/bandit.js"></script>
+<script src="js/advisor.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
