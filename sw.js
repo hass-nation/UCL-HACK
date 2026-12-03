@@ -1,5 +1,5 @@
 /* App-shell cache. Bump VERSION when files change. API calls are never cached. */
-const VERSION = "getsetgo-v3";
+const VERSION = "getsetgo-v4";
 const SHELL = ["./","index.html","css/style.css","js/config.js","js/geo.js","js/data.js","js/bandit.js","js/advisor.js","js/lastmile.js","js/app.js","js/pwa.js","manifest.webmanifest","icons/icon.svg"];
 
 self.addEventListener("install", e => {

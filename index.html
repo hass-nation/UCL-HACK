@@ -125,6 +125,34 @@
     .join-button { padding: 9px 13px; border: 1px solid #dce6cd; border-radius: 9px; color: #344a25; background: #f4f9e9; font-size: 11px; font-weight: 800; cursor: pointer; transition: .16s; }
     .join-button:hover { background: var(--lime); border-color: var(--lime); }
     .join-button.joined { border-color: #c6e5a0; color: #31561f; background: #e9f6dc; }
+    .chat-dialog { width: min(560px, calc(100% - 28px)); max-width: 560px; max-height: min(760px, calc(100dvh - 28px)); padding: 0; border: 0; border-radius: 20px; color: var(--ink); background: white; box-shadow: 0 30px 100px rgba(5,18,27,.35); }
+    .chat-dialog::backdrop { background: rgba(7,22,31,.68); backdrop-filter: blur(4px); }
+    .chat-shell { display: flex; max-height: min(760px, calc(100dvh - 28px)); flex-direction: column; }
+    .chat-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 21px 22px 15px; border-bottom: 1px solid var(--line); }
+    .chat-kicker { color: #78913f; font-size: 10px; font-weight: 850; letter-spacing: 1.2px; text-transform: uppercase; }
+    .chat-header h2 { margin: 5px 0 3px; font-size: 21px; }
+    .chat-header p { margin: 0; color: var(--muted); font-size: 11px; }
+    .chat-close { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: white; font-size: 19px; cursor: pointer; }
+    .chat-connection { padding: 10px 22px; color: #6a777b; background: #f5f7f2; font-size: 10px; }
+    .chat-connection[data-state="connected"] { color: #34591d; background: #eef7e4; }
+    .chat-connection[data-state="local"] { color: #75511f; background: #fbf3e4; }
+    .chat-name-row { display: flex; align-items: center; gap: 10px; padding: 12px 22px 0; color: #5e6d73; font-size: 11px; font-weight: 700; }
+    .chat-name-row input { width: 170px; min-height: 34px; padding: 0 10px; border: 1px solid #dfe6de; border-radius: 9px; outline: none; color: var(--ink); background: #fbfcfa; font-size: 12px; }
+    .chat-name-row input:focus, .chat-compose input:focus { border-color: #99bf4d; box-shadow: 0 0 0 3px rgba(199,243,107,.22); }
+    .chat-messages { display: flex; min-height: 230px; max-height: 390px; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 17px 22px; }
+    .chat-empty { margin: auto; color: #849197; font-size: 12px; text-align: center; }
+    .chat-message { max-width: 88%; align-self: flex-start; padding: 10px 12px; border-radius: 13px 13px 13px 4px; background: #f1f4ee; overflow-wrap: anywhere; }
+    .chat-message.mine { align-self: flex-end; border-radius: 13px 13px 4px 13px; background: #eaf5d8; }
+    .chat-message-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+    .chat-message-name { color: #304650; font-size: 10px; font-weight: 850; }
+    .chat-message-time { color: #8a979b; font-size: 9px; }
+    .chat-message-text { color: #243a44; font-size: 12px; line-height: 1.45; white-space: pre-wrap; }
+    .chat-compose { display: flex; gap: 9px; padding: 12px 22px 17px; border-top: 1px solid var(--line); }
+    .chat-compose input { min-width: 0; min-height: 43px; flex: 1; padding: 0 12px; border: 1px solid #dfe6de; border-radius: 10px; outline: none; color: var(--ink); background: #fbfcfa; font-size: 12px; }
+    .chat-compose button { min-width: 72px; border: 0; border-radius: 10px; color: #213a20; background: var(--lime); font-size: 12px; font-weight: 850; cursor: pointer; }
+    .chat-compose button:disabled { opacity: .5; cursor: not-allowed; }
+    .chat-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 22px 17px; color: #859195; font-size: 9px; }
+    .chat-leave { border: 0; color: #7d4b39; background: transparent; font-size: 10px; font-weight: 750; cursor: pointer; }
     .empty-state { grid-column: 1/-1; padding: 30px; border: 1px dashed #cfd8cb; border-radius: 16px; color: var(--muted); background: rgba(255,255,255,.6); text-align: center; font-size: 13px; }
     .demo-note { display: flex; align-items: start; gap: 11px; margin-top: 16px; padding: 13px 15px; border-radius: 12px; color: #52626a; background: #edf1e9; font-size: 11px; line-height: 1.5; }
     .demo-note strong { color: var(--ink); }
@@ -175,6 +203,10 @@
       .how { padding: 39px 0 48px; }
       .how-grid { grid-template-columns: 1fr; }
       .footer-inner { align-items: start; flex-direction: column; }
+      .chat-header, .chat-compose { padding-right: 16px; padding-left: 16px; }
+      .chat-connection, .chat-name-row { padding-right: 16px; padding-left: 16px; }
+      .chat-messages { padding-right: 16px; padding-left: 16px; }
+      .chat-foot { padding-right: 16px; padding-left: 16px; }
     }
     @media (max-width: 390px) {
       .wrap { width: calc(100% - 24px); }
@@ -298,7 +330,7 @@
         <span class="result-count" id="result-count">0 groups</span>
       </div>
       <div class="group-grid" id="group-grid" aria-live="polite"></div>
-      <div class="demo-note"><span aria-hidden="true">ⓘ</span><div><strong>Prototype preview:</strong> the people, group sizes and departure times are sample data. Joining updates this page only—there are no real users, messages or live location sharing.</div></div>
+      <div class="demo-note"><span aria-hidden="true">ⓘ</span><div><strong>Prototype preview:</strong> group profiles and times are sample data. Group chat syncs between people using the same running server; without it, messages stay in this browser. Rooms are not access-controlled, so use a nickname and do not share private details.</div></div>
     </section>
 
     <section class="how" id="how">
@@ -323,6 +355,26 @@
       <span>Adapted from <a href="https://github.com/hus1643/GetSetGo" target="_blank" rel="noreferrer">GetSetGo</a> with the author’s permission. Demo groups only.</span>
     </div>
   </footer>
+  <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-title">
+    <section class="chat-shell">
+      <header class="chat-header">
+        <div><div class="chat-kicker">Group chat</div><h2 id="chat-title">Group</h2><p id="chat-subtitle">Destination and travel mode</p></div>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">×</button>
+      </header>
+      <div class="chat-connection" id="chat-connection" data-state="connecting">Connecting to group chat…</div>
+      <label class="chat-name-row" for="chat-name">Your name
+        <input id="chat-name" type="text" maxlength="28" autocomplete="nickname" placeholder="Choose a nickname">
+      </label>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <p class="chat-empty">Loading messages…</p>
+      </div>
+      <form class="chat-compose" id="chat-form">
+        <input id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Message your group…" aria-label="Message your group" required>
+        <button id="chat-send" type="submit" disabled>Send</button>
+      </form>
+      <div class="chat-foot"><span>Use a nickname. Avoid sharing personal contact details.</span><button class="chat-leave" id="chat-leave" type="button">Leave group</button></div>
+    </section>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -403,16 +455,17 @@
       }
       $("group-grid").innerHTML = matches.map(g => {
         const isJoined = joined.has(g.id);
-        const avatars = g.people.map((p, i) => '<span class="avatar" aria-label="Sample traveller ' + (i+1) + '">' + p + '</span>').join("");
-        const spots = Math.max(0, g.capacity - g.people.length);
+        const displayPeople = isJoined ? [...g.people, "YOU"] : g.people;
+        const avatars = displayPeople.map((p, i) => '<span class="avatar" aria-label="' + (p === "YOU" ? "You" : "Sample traveller " + (i+1)) + '">' + p + '</span>').join("");
+        const spots = Math.max(0, g.capacity - displayPeople.length);
         return '<article class="group-card">' +
           '<div class="group-top"><span class="mode-tag">' + (g.mode === "walk" ? "🚶 Walking" : "🚲 Cycling") + '</span><span class="sample-tag">Demo group</span></div>' +
           '<h3>' + g.title + '</h3><div class="group-route">From ' + g.start + ' to ' + g.destination + '</div>' +
           '<div class="group-details"><div class="detail"><span class="detail-icon">◷</span><span>Leaves around ' + displayDeparture(g.departOffset) + '</span></div>' +
           '<div class="detail"><span class="detail-icon">⌖</span><span>Meet at ' + g.start + ' (public point)</span></div>' +
           '<div class="detail"><span class="detail-icon">＋</span><span>' + spots + ' places available</span></div></div>' +
-          '<div class="group-bottom"><div class="people" aria-label="' + g.people.length + ' sample travellers">' + avatars + '<span class="people-count">' + g.people.length + ' going</span></div>' +
-          '<button class="join-button' + (isJoined ? " joined" : "") + '" type="button" data-group="' + g.id + '" aria-pressed="' + isJoined + '">' + (isJoined ? "Joined ✓" : "Join group") + '</button></div></article>';
+          '<div class="group-bottom"><div class="people" aria-label="' + displayPeople.length + ' group members">' + avatars + '<span class="people-count">' + displayPeople.length + ' going</span></div>' +
+          '<button class="join-button' + (isJoined ? " joined" : "") + '" type="button" data-group="' + g.id + '" aria-pressed="' + isJoined + '">' + (isJoined ? "Open chat" : "Join & chat") + '</button></div></article>';
       }).join("");
     }
     function updatePage() {
@@ -442,19 +495,194 @@
       travelMode = input.value;
       updatePage();
     }));
+    const NAME_KEY = "getsetgo_chat_nickname_v1";
+    let currentChatGroup = null, chatCursor = 0, chatPollTimer = null, chatBackend = false, chatLocalInitialized = false;
+    let chatRenderedIds = new Set();
+    const chatChannel = "BroadcastChannel" in window ? new BroadcastChannel("getsetgo-local-chat") : null;
+    function chatLocalKey(room) { return "getsetgo_local_chat_v1_" + room; }
+    function saveJoinedGroups() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...joined])); } catch (_) {}
+    }
+    function chatNickname() {
+      return $("chat-name").value.trim().slice(0, 28);
+    }
+    function setChatConnection(state, message) {
+      const status = $("chat-connection");
+      status.dataset.state = state;
+      status.textContent = message;
+    }
+    function appendChatMessage(message) {
+      const id = String(message.id);
+      if (chatRenderedIds.has(id)) return;
+      chatRenderedIds.add(id);
+      const box = $("chat-messages");
+      const empty = box.querySelector(".chat-empty");
+      if (empty) empty.remove();
+      const article = document.createElement("article");
+      article.className = "chat-message" + (message.name === chatNickname() ? " mine" : "");
+      article.dataset.messageId = id;
+      const head = document.createElement("div");
+      head.className = "chat-message-head";
+      const name = document.createElement("span");
+      name.className = "chat-message-name";
+      name.textContent = message.name || "Guest";
+      const time = document.createElement("time");
+      time.className = "chat-message-time";
+      const created = new Date(message.createdAt || Date.now());
+      time.dateTime = created.toISOString();
+      time.textContent = created.toLocaleTimeString("en-GB", {hour:"2-digit",minute:"2-digit"});
+      head.append(name, time);
+      const text = document.createElement("div");
+      text.className = "chat-message-text";
+      text.textContent = message.text || "";
+      article.append(head, text);
+      box.append(article);
+      box.scrollTop = box.scrollHeight;
+    }
+    function localChatMessages(room) {
+      try {
+        const messages = JSON.parse(localStorage.getItem(chatLocalKey(room)) || "[]");
+        return Array.isArray(messages) ? messages.slice(-100) : [];
+      } catch (_) { return []; }
+    }
+    function renderLocalChat() {
+      if (!currentChatGroup) return;
+      const box = $("chat-messages");
+      box.replaceChildren();
+      chatRenderedIds = new Set();
+      const messages = localChatMessages(currentChatGroup.id);
+      if (!messages.length) {
+        const empty = document.createElement("p");
+        empty.className = "chat-empty";
+        empty.textContent = "No messages yet. Say hello to your group.";
+        box.append(empty);
+      } else {
+        messages.forEach(appendChatMessage);
+      }
+      chatLocalInitialized = true;
+    }
+    async function pollChat() {
+      if (!currentChatGroup || !$("chat-dialog").open) return;
+      if (!chatBackend && chatLocalInitialized && $("chat-connection").dataset.state === "local") return;
+      try {
+        const query = new URLSearchParams({room:currentChatGroup.id,after:String(chatCursor)});
+        const response = await fetch("/api/chat/messages?" + query.toString(), {cache:"no-store"});
+        if (!response.ok) throw new Error("Chat server unavailable");
+        const data = await response.json();
+        chatBackend = true;
+        setChatConnection("connected", "Connected — messages sync with people using this server.");
+        if (data.messages && data.messages.length) {
+          data.messages.forEach(message => {
+            appendChatMessage(message);
+            chatCursor = Math.max(chatCursor, Number(message.id) || 0);
+          });
+        } else if (!chatRenderedIds.size) {
+          $("chat-messages").innerHTML = '<p class="chat-empty">No messages yet. Say hello to your group.</p>';
+        }
+      } catch (_) {
+        chatBackend = false;
+        setChatConnection("local", "Local preview — messages are only visible in this browser.");
+        if (!chatLocalInitialized) renderLocalChat();
+      }
+    }
+    function openGroupChat(id) {
+      const group = GROUPS.find(item => item.id === id);
+      if (!group) return;
+      if (!joined.has(id)) {
+        joined.add(id);
+        saveJoinedGroups();
+        renderGroups();
+        showToast("You joined " + group.title + ".");
+      }
+      currentChatGroup = group;
+      chatCursor = 0;
+      chatRenderedIds = new Set();
+      chatBackend = false;
+      chatLocalInitialized = false;
+      $("chat-title").textContent = group.title;
+      $("chat-subtitle").textContent = (group.mode === "walk" ? "Walking" : "Cycling") + " toward " + group.destination + " · leaves around " + displayDeparture(group.departOffset);
+      $("chat-name").value = (() => { try { return localStorage.getItem(NAME_KEY) || ""; } catch (_) { return ""; } })();
+      $("chat-messages").replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "chat-empty";
+      loading.textContent = "Loading messages…";
+      $("chat-messages").append(loading);
+      setChatConnection("connecting", "Connecting to group chat…");
+      $("chat-dialog").showModal();
+      $("chat-input").value = "";
+      $("chat-send").disabled = !chatNickname();
+      clearInterval(chatPollTimer);
+      pollChat();
+      chatPollTimer = setInterval(pollChat, 1800);
+    }
     $("group-grid").addEventListener("click", event => {
       const button = event.target.closest("[data-group]");
-      if (!button) return;
-      const id = button.dataset.group;
-      if (joined.has(id)) {
-        joined.delete(id);
-        showToast("You left this demo group.");
-      } else {
-        joined.add(id);
-        showToast("You joined the demo group. No invite was sent.");
+      if (button) openGroupChat(button.dataset.group);
+    });
+    $("chat-close").addEventListener("click", () => $("chat-dialog").close());
+    $("chat-dialog").addEventListener("close", () => {
+      clearInterval(chatPollTimer);
+      chatPollTimer = null;
+      currentChatGroup = null;
+    });
+    $("chat-name").addEventListener("input", () => {
+      const name = chatNickname();
+      try { localStorage.setItem(NAME_KEY, name); } catch (_) {}
+      $("chat-send").disabled = !name || !$("chat-input").value.trim();
+    });
+    $("chat-input").addEventListener("input", () => {
+      $("chat-send").disabled = !chatNickname() || !$("chat-input").value.trim();
+    });
+    $("chat-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!currentChatGroup) return;
+      const name = chatNickname();
+      const text = $("chat-input").value.trim().slice(0, 500);
+      if (!name || !text) return;
+      const message = {name,text,createdAt:new Date().toISOString()};
+      $("chat-send").disabled = true;
+      try {
+        const response = await fetch("/api/chat/messages", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({room:currentChatGroup.id,name,text})
+        });
+        if (!response.ok) throw new Error("Chat server unavailable");
+        const data = await response.json();
+        chatBackend = true;
+        setChatConnection("connected", "Connected — messages sync with people using this server.");
+        appendChatMessage(data.message);
+        chatCursor = Math.max(chatCursor, Number(data.message.id) || 0);
+      } catch (_) {
+        chatBackend = false;
+        message.id = "local-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+        const messages = localChatMessages(currentChatGroup.id);
+        messages.push(message);
+        try { localStorage.setItem(chatLocalKey(currentChatGroup.id), JSON.stringify(messages.slice(-100))); } catch (_) {}
+        setChatConnection("local", "Local preview — messages are only visible in this browser.");
+        appendChatMessage(message);
+        if (chatChannel) chatChannel.postMessage({room:currentChatGroup.id,message});
       }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...joined])); } catch (_) {}
-      renderGroups();
+      $("chat-input").value = "";
+      $("chat-send").disabled = !chatNickname();
+      $("chat-input").focus();
+    });
+    $("chat-leave").addEventListener("click", () => {
+      if (currentChatGroup) {
+        joined.delete(currentChatGroup.id);
+        saveJoinedGroups();
+        renderGroups();
+        $("chat-dialog").close();
+        showToast("You left the group.");
+      }
+    });
+    if (chatChannel) chatChannel.addEventListener("message", event => {
+      if (!chatBackend && currentChatGroup && event.data.room === currentChatGroup.id && $("chat-dialog").open) {
+        appendChatMessage(event.data.message);
+      }
+    });
+    window.addEventListener("storage", event => {
+      if (!chatBackend && currentChatGroup && event.key === chatLocalKey(currentChatGroup.id)) renderLocalChat();
     });
     setInitialTime();
     updatePage();

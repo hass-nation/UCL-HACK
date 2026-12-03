@@ -5,8 +5,9 @@
   GET /api/context             live weather + TfL status (cached, with stale/fallback handling)
   GET /api/health              what the server last managed to fetch
 """
-import json, os, threading, time, urllib.request
+import json, os, re, threading, time, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("PORT", 8000))
@@ -48,6 +49,8 @@ def parse_tfl(j):
     return {"tube": avg(tube), "bus": avg(bus), "lines": lines}
 
 _cache, _lock = {}, threading.Lock()
+_chat_rooms, _chat_lock, _chat_seq = {}, threading.Lock(), 0
+MAX_CHAT_MESSAGES = 100
 def cached(key, fetch):
     """Return (data, ok, stale). Serves fresh cache, refetches when old, falls back to stale data."""
     now = time.time()
@@ -86,15 +89,57 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store"); self.send_header("Content-Length", str(len(b)))
         self.end_headers(); self.wfile.write(b)
     def do_GET(self):
-        p = self.path.split("?")[0]
+        parsed = urlsplit(self.path)
+        p = parsed.path
+        if p == "/api/chat/messages":
+            query = parse_qs(parsed.query)
+            room = query.get("room", [""])[0]
+            try: after = max(0, int(query.get("after", ["0"])[0]))
+            except ValueError: return self._json({"error": "Invalid message cursor"}, 400)
+            if not re.fullmatch(r"[a-z0-9-]{1,72}", room):
+                return self._json({"error": "Invalid chat room"}, 400)
+            with _chat_lock:
+                messages = [m for m in _chat_rooms.get(room, []) if m["id"] > after]
+            return self._json({"ok": True, "room": room, "messages": messages[-MAX_CHAT_MESSAGES:]})
         if p == "/api/context": return self._json(build_context())
         if p == "/api/health":
             c = build_context()
             return self._json({"ok": c["real"], "weather": c["wOk"], "tfl": c["tOk"], "stale": c["stale"], "fetchedAt": c["fetchedAt"], "ttl": TTL})
         if p.endswith((".py", ".pyc")) or p.startswith("/tests"): return self.send_error(404)
         return super().do_GET()
+    def do_POST(self):
+        global _chat_seq
+        if urlsplit(self.path).path != "/api/chat/messages": return self.send_error(404)
+        if self.headers.get_content_type() != "application/json":
+            return self._json({"error": "Send JSON"}, 415)
+        try: length = int(self.headers.get("Content-Length", "0"))
+        except ValueError: return self._json({"error": "Invalid request size"}, 400)
+        if length < 1 or length > 8192:
+            return self._json({"error": "Message request is too large"}, 413)
+        try:
+            data = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return self._json({"error": "Invalid JSON"}, 400)
+        if not isinstance(data, dict):
+            return self._json({"error": "Invalid message"}, 400)
+        room = str(data.get("room", "")).strip()
+        name = re.sub(r"\s+", " ", str(data.get("name", ""))).strip()
+        message = str(data.get("text", "")).strip()
+        if not re.fullmatch(r"[a-z0-9-]{1,72}", room):
+            return self._json({"error": "Invalid chat room"}, 400)
+        if not name or len(name) > 28:
+            return self._json({"error": "Name must be 1–28 characters"}, 400)
+        if not message or len(message) > 500:
+            return self._json({"error": "Message must be 1–500 characters"}, 400)
+        with _chat_lock:
+            _chat_seq += 1
+            saved = {"id": _chat_seq, "name": name, "text": message, "createdAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            messages = _chat_rooms.setdefault(room, [])
+            messages.append(saved)
+            del messages[:-MAX_CHAT_MESSAGES]
+        return self._json({"ok": True, "message": saved}, 201)
     def end_headers(self):
-        if self.path.split("?")[0] in ("/sw.js", "/", "/index.html"): self.send_header("Cache-Control", "no-cache")
+        if urlsplit(self.path).path in ("/sw.js", "/", "/index.html"): self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
 if __name__ == "__main__":
