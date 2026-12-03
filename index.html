@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102331">
   <meta name="description" content="Plan your journey and find people walking or cycling the same way.">
-  <title>GetSetGo - Go the last mile together</title>
+  <title>GetSetGo — Go the last mile together</title>
   <style>
     :root {
       color-scheme: light;
@@ -198,18 +198,18 @@
     <nav class="nav" aria-label="Main navigation">
       <a href="#how">How it works</a>
       <a href="#about">About</a>
-      <a class="nav-cta" href="#planner">Plan a journey <span aria-hidden="true">?</span></a>
+      <a class="nav-cta" href="#planner">Plan a journey <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span> UCL HACK � MOVE</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> UCL HACK · MOVE</div>
         <h1>Make the last mile a <span>group journey.</span></h1>
-        <p class="hero-copy">Plan how you'll get there, then find people walking or cycling in the same direction. A better end to the journey starts together.</p>
+        <p class="hero-copy">Plan how you’ll get there, then find people walking or cycling in the same direction. A better end to the journey starts together.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="#planner">Find your travel group <span aria-hidden="true"></span></a>
+          <a class="button-primary" href="#planner">Find your travel group <span aria-hidden="true">→</span></a>
           <span class="hero-note">For the journey home, after class, or after dark.</span>
         </div>
       </div>
@@ -221,10 +221,10 @@
             <path d="M58 70C101 76 91 120 151 122C207 124 193 74 239 89C291 106 268 174 333 183" stroke="url(#routeGlow)" stroke-width="20" stroke-linecap="round" opacity=".15"/>
             <defs><linearGradient id="routeGlow" x1="58" y1="70" x2="333" y2="183" gradientUnits="userSpaceOnUse"><stop stop-color="#C7F36B"/><stop offset="1" stop-color="#4CC9A3"/></linearGradient></defs>
           </svg>
-          <div class="map-label start">UCL � Meet here</div>
-          <div class="map-label end">Waterloo � Head this way</div>
-          <div class="map-pin pin-a" aria-hidden="true">?</div>
-          <div class="map-pin pin-b" aria-hidden="true">?</div>
+          <div class="map-label start">UCL · Meet here</div>
+          <div class="map-label end">Waterloo · Head this way</div>
+          <div class="map-pin pin-a" aria-hidden="true">↗</div>
+          <div class="map-pin pin-b" aria-hidden="true">⌖</div>
           <div class="map-caption">One direction. A few more people.</div>
         </div>
         <div class="float-card"><strong>Same way, together</strong><span>Walking & cycling groups</span></div>
@@ -238,7 +238,7 @@
         <form class="planner-form" id="journey-form">
           <div class="section-kicker">Your journey</div>
           <h2 id="planner-title">Where are you heading?</h2>
-          <p class="section-copy">Choose a destination and how you want to travel. We'll show sample groups going that way.</p>
+          <p class="section-copy">Choose a destination and how you want to travel. We’ll show sample groups going that way.</p>
           <div class="fields">
             <div class="field">
               <label for="from">Starting point</label>
@@ -249,7 +249,7 @@
               <select id="destination" name="destination">
                 <option>Waterloo</option>
                 <option>Shoreditch</option>
-                <option>King's Cross</option>
+                <option>King’s Cross</option>
                 <option>Canary Wharf</option>
                 <option>Soho</option>
                 <option>Clapham</option>
@@ -258,29 +258,29 @@
           </div>
           <fieldset class="mode-pick">
             <legend>Travel together</legend>
-            <label class="mode-option"><input type="radio" name="travel-mode" value="walk" checked><span>?? Walking</span></label>
-            <label class="mode-option"><input type="radio" name="travel-mode" value="cycle"><span>?? Cycling</span></label>
+            <label class="mode-option"><input type="radio" name="travel-mode" value="walk" checked><span>🚶 Walking</span></label>
+            <label class="mode-option"><input type="radio" name="travel-mode" value="cycle"><span>🚲 Cycling</span></label>
           </fieldset>
           <div class="form-bottom">
             <div class="field">
               <label for="depart">When are you leaving?</label>
               <input id="depart" name="depart" type="time" required>
             </div>
-            <button class="button-primary" type="submit">Find my group <span aria-hidden="true"></span></button>
+            <button class="button-primary" type="submit">Find my group <span aria-hidden="true">→</span></button>
           </div>
         </form>
         <aside class="planner-aside" aria-live="polite">
           <div class="aside-top">
             <span class="aside-label">Journey snapshot</span>
-            <span class="weather-chip"><span aria-hidden="true">?</span> Simple route estimate</span>
+            <span class="weather-chip"><span aria-hidden="true">✦</span> Simple route estimate</span>
           </div>
           <div class="route-summary">
-            <h3 id="route-title">UCL Main Quad  Waterloo</h3>
+            <h3 id="route-title">UCL Main Quad → Waterloo</h3>
             <p id="route-subtitle">A rough guide for getting there together</p>
             <div class="summary-stats">
-              <div class="stat"><b id="route-distance">-</b><span>approx. distance</span></div>
-              <div class="stat"><b id="route-time">-</b><span id="route-mode-label">walking estimate</span></div>
-              <div class="stat"><b id="route-departure">-</b><span>planned departure</span></div>
+              <div class="stat"><b id="route-distance">—</b><span>approx. distance</span></div>
+              <div class="stat"><b id="route-time">—</b><span id="route-mode-label">walking estimate</span></div>
+              <div class="stat"><b id="route-departure">—</b><span>planned departure</span></div>
             </div>
             <div class="estimate-note">Estimates use a simple distance calculation and are for the prototype; they are not turn-by-turn directions.</div>
           </div>
@@ -298,7 +298,7 @@
         <span class="result-count" id="result-count">0 groups</span>
       </div>
       <div class="group-grid" id="group-grid" aria-live="polite"></div>
-      <div class="demo-note"><span aria-hidden="true">?</span><div><strong>Prototype preview:</strong> the people, group sizes and departure times are sample data. Joining updates this page only-there are no real users, messages or live location sharing.</div></div>
+      <div class="demo-note"><span aria-hidden="true">ⓘ</span><div><strong>Prototype preview:</strong> the people, group sizes and departure times are sample data. Joining updates this page only—there are no real users, messages or live location sharing.</div></div>
     </section>
 
     <section class="how" id="how">
@@ -309,7 +309,7 @@
           <p class="section-copy">GetSetGo helps you think through the journey. Last Mile makes it easier to find company for the walk or ride.</p>
         </div>
         <div class="how-grid">
-          <article class="how-card"><div class="step">01</div><h3>Choose your destination</h3><p>Set a broad area and a departure time. You don't need to share your home address.</p></article>
+          <article class="how-card"><div class="step">01</div><h3>Choose your destination</h3><p>Set a broad area and a departure time. You don’t need to share your home address.</p></article>
           <article class="how-card"><div class="step">02</div><h3>Pick walk or cycle</h3><p>See groups travelling towards the same area, with a public meetup point and spaces available.</p></article>
           <article class="how-card"><div class="step">03</div><h3>Leave together</h3><p>Join a group in the demo and see your choice reflected on the page.</p></article>
         </div>
@@ -319,8 +319,8 @@
 
   <footer class="footer" id="about">
     <div class="wrap footer-inner">
-      <span>GetSetGo � Last Mile prototype for the Move challenge.</span>
-      <span>Adapted from <a href="https://github.com/hus1643/GetSetGo" target="_blank" rel="noreferrer">GetSetGo</a> with the author's permission. Demo groups only.</span>
+      <span>GetSetGo · Last Mile prototype for the Move challenge.</span>
+      <span>Adapted from <a href="https://github.com/hus1643/GetSetGo" target="_blank" rel="noreferrer">GetSetGo</a> with the author’s permission. Demo groups only.</span>
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -330,7 +330,7 @@
       "UCL Main Quad": [51.5246, -0.1340],
       "Waterloo": [51.5031, -0.1132],
       "Shoreditch": [51.5246, -0.0780],
-      "King's Cross": [51.5309, -0.1233],
+      "King’s Cross": [51.5309, -0.1233],
       "Canary Wharf": [51.5054, -0.0235],
       "Soho": [51.5136, -0.1318],
       "Clapham": [51.4620, -0.1380]
@@ -341,8 +341,8 @@
       { id:"waterloo-cycle", mode:"cycle", destination:"Waterloo", title:"Cycle towards Waterloo", start:"UCL bike racks", departOffset:3, people:["LS","FH","AZ"], capacity:5 },
       { id:"shoreditch-walk", mode:"walk", destination:"Shoreditch", title:"Shoreditch together", start:"UCL Main Quad", departOffset:4, people:["MK","TB","RA"], capacity:4 },
       { id:"shoreditch-cycle", mode:"cycle", destination:"Shoreditch", title:"Ride towards Shoreditch", start:"UCL bike racks", departOffset:-2, people:["SK","AM"], capacity:4 },
-      { id:"kings-cross-walk", mode:"walk", destination:"King's Cross", title:"King's Cross & Angel", start:"UCL Main Quad", departOffset:6, people:["FH","JT"], capacity:4 },
-      { id:"kings-cross-cycle", mode:"cycle", destination:"King's Cross", title:"Cycle towards King's Cross", start:"UCL bike racks", departOffset:10, people:["AZ","RA","LS"], capacity:5 },
+      { id:"kings-cross-walk", mode:"walk", destination:"King’s Cross", title:"King’s Cross & Angel", start:"UCL Main Quad", departOffset:6, people:["FH","JT"], capacity:4 },
+      { id:"kings-cross-cycle", mode:"cycle", destination:"King’s Cross", title:"Cycle towards King’s Cross", start:"UCL bike racks", departOffset:10, people:["AZ","RA","LS"], capacity:5 },
       { id:"canary-wharf-walk", mode:"walk", destination:"Canary Wharf", title:"Canary Wharf group walk", start:"UCL Main Quad", departOffset:12, people:["TB","SK"], capacity:4 },
       { id:"canary-wharf-cycle", mode:"cycle", destination:"Canary Wharf", title:"Ride towards Canary Wharf", start:"UCL bike racks", departOffset:7, people:["AM","MK"], capacity:4 },
       { id:"soho-walk", mode:"walk", destination:"Soho", title:"Soho via Tottenham Court Road", start:"UCL Main Quad", departOffset:5, people:["JT","AZ","FH"], capacity:5 },
@@ -376,7 +376,7 @@
       const a = Math.sin(dLat/2)**2 + Math.cos(rad(from[0])) * Math.cos(rad(to[0])) * Math.sin(dLon/2)**2;
       const km = Math.max(.3, 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.22);
       const minutes = Math.max(4, Math.round(km / (travelMode === "cycle" ? 14 : 4.8) * 60));
-      $("route-title").textContent = fromName + "  " + toName;
+      $("route-title").textContent = fromName + " → " + toName;
       $("route-subtitle").textContent = travelMode === "cycle" ? "Cycle together for the final stretch" : "Walk together for the final stretch";
       $("route-distance").textContent = km.toFixed(1) + " km";
       $("route-time").textContent = "~" + minutes + " min";
@@ -384,7 +384,7 @@
       $("route-departure").textContent = formatTime(departureDate());
     }
     function normalize(value) {
-      return value.toLocaleLowerCase("en-GB").replace(/['']/g, "").replace(/\s+/g, " ").trim();
+      return value.toLocaleLowerCase("en-GB").replace(/[’']/g, "").replace(/\s+/g, " ").trim();
     }
     function displayDeparture(offset) {
       const d = departureDate();
@@ -398,7 +398,7 @@
         ? (travelMode === "walk" ? "Walking" : "Cycling") + " groups towards " + destination.value + ". Meet at a public campus point."
         : "No sample groups for this combination yet. Try another destination or travel mode.";
       if (!matches.length) {
-        $("group-grid").innerHTML = '<div class="empty-state">No sample groups found. Try Waterloo, Shoreditch, King's Cross, Canary Wharf, Soho or Clapham.</div>';
+        $("group-grid").innerHTML = '<div class="empty-state">No sample groups found. Try Waterloo, Shoreditch, King’s Cross, Canary Wharf, Soho or Clapham.</div>';
         return;
       }
       $("group-grid").innerHTML = matches.map(g => {
@@ -406,13 +406,13 @@
         const avatars = g.people.map((p, i) => '<span class="avatar" aria-label="Sample traveller ' + (i+1) + '">' + p + '</span>').join("");
         const spots = Math.max(0, g.capacity - g.people.length);
         return '<article class="group-card">' +
-          '<div class="group-top"><span class="mode-tag">' + (g.mode === "walk" ? "?? Walking" : "?? Cycling") + '</span><span class="sample-tag">Demo group</span></div>' +
+          '<div class="group-top"><span class="mode-tag">' + (g.mode === "walk" ? "🚶 Walking" : "🚲 Cycling") + '</span><span class="sample-tag">Demo group</span></div>' +
           '<h3>' + g.title + '</h3><div class="group-route">From ' + g.start + ' to ' + g.destination + '</div>' +
-          '<div class="group-details"><div class="detail"><span class="detail-icon">?</span><span>Leaves around ' + displayDeparture(g.departOffset) + '</span></div>' +
-          '<div class="detail"><span class="detail-icon">?</span><span>Meet at ' + g.start + ' (public point)</span></div>' +
-          '<div class="detail"><span class="detail-icon">+</span><span>' + spots + ' places available</span></div></div>' +
+          '<div class="group-details"><div class="detail"><span class="detail-icon">◷</span><span>Leaves around ' + displayDeparture(g.departOffset) + '</span></div>' +
+          '<div class="detail"><span class="detail-icon">⌖</span><span>Meet at ' + g.start + ' (public point)</span></div>' +
+          '<div class="detail"><span class="detail-icon">＋</span><span>' + spots + ' places available</span></div></div>' +
           '<div class="group-bottom"><div class="people" aria-label="' + g.people.length + ' sample travellers">' + avatars + '<span class="people-count">' + g.people.length + ' going</span></div>' +
-          '<button class="join-button' + (isJoined ? " joined" : "") + '" type="button" data-group="' + g.id + '" aria-pressed="' + isJoined + '">' + (isJoined ? "Joined �" : "Join group") + '</button></div></article>';
+          '<button class="join-button' + (isJoined ? " joined" : "") + '" type="button" data-group="' + g.id + '" aria-pressed="' + isJoined + '">' + (isJoined ? "Joined ✓" : "Join group") + '</button></div></article>';
       }).join("");
     }
     function updatePage() {
@@ -461,4 +461,3 @@
   </script>
 </body>
 </html>
-

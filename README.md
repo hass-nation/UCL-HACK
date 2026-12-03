@@ -1,4 +1,4 @@
-# UCL-HACK - GetSetGo
+# UCL-HACK — GetSetGo
 
 **A Move-track website for planning a journey and finding people walking or cycling the same way.**
 
@@ -18,4 +18,3 @@ All group profiles, sizes, and departure times are demo data. Joining does not c
 ## Source credit
 
 The initial commute-advisor project was adapted from [hus1643/GetSetGo](https://github.com/hus1643/GetSetGo) with the author's permission. The current single-file interface is the UCL-HACK submission prototype.
-
