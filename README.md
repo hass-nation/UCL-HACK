@@ -34,6 +34,7 @@ Bump `VERSION` in `sw.js` whenever you change any file.
 - `js/bandit.js` softmax policy, online updates, localStorage persistence
 - `js/advisor.js` duration estimates and reason text
 - `js/app.js` state, rendering, events
+- `js/lastmile.js` destination-matched walking and cycling group demo
 - `js/pwa.js` service worker registration
 - `sw.js` offline cache for the app shell
 - `manifest.webmanifest` app name, icons, standalone display

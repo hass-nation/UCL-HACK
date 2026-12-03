@@ -22,7 +22,7 @@ function renderLastMile(){
   const groups=LAST_MILE_GROUPS.filter(g=>g.mode===lastMileMode&&(!query||lmNormalize(g.destination).includes(query)||query.includes(lmNormalize(g.destination))));
   $("lm-groups").innerHTML=groups.map(g=>{
     const joined=lastMileJoined.has(g.id);
-    return `<article class="lm-group"><div class="lm-group-top"><div class="lm-group-title">${g.title}</div><span class="lm-demo-tag">Sample</span></div><div class="lm-group-meta">${g.people} going · leaves ${g.leaves}<br>Meet at ${g.meet}</div><button type="button" class="lm-join ${joined?"joined":""}" data-join-group="${g.id}" aria-pressed="${joined}">${joined?"Joined ✓":"Join group"}</button></article>`;
+    return `<article class="lm-group"><div class="lm-group-top"><div class="lm-group-title">${g.title}</div><span class="lm-demo-tag">Sample</span></div><div class="lm-group-meta">${g.people} going · ${g.capacity-g.people} spots left · leaves ${g.leaves}<br>Meet at ${g.meet}</div><button type="button" class="lm-join ${joined?"joined":""}" data-join-group="${g.id}" aria-pressed="${joined}">${joined?"Joined ✓":"Join group"}</button></article>`;
   }).join("");
   $("lm-status").textContent=groups.length?(`Showing ${groups.length} sample ${lastMileMode==="walk"?"walking":"cycling"} group${groups.length===1?"":"s"} towards ${dest}.`):`No sample ${lastMileMode==="walk"?"walking":"cycling"} groups for “${dest}”. Try Waterloo, Shoreditch, King’s Cross or Canary Wharf.`;
 }

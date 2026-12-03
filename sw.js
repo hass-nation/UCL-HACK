@@ -1,6 +1,6 @@
 /* App-shell cache. Bump VERSION when files change. API calls are never cached. */
-const VERSION = "getsetgo-v2";
-const SHELL = ["./","index.html","css/style.css","js/config.js","js/geo.js","js/data.js","js/bandit.js","js/advisor.js","js/app.js","js/pwa.js","manifest.webmanifest","icons/icon.svg"];
+const VERSION = "getsetgo-v3";
+const SHELL = ["./","index.html","css/style.css","js/config.js","js/geo.js","js/data.js","js/bandit.js","js/advisor.js","js/lastmile.js","js/app.js","js/pwa.js","manifest.webmanifest","icons/icon.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
